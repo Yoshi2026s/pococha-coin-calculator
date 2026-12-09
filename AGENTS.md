@@ -9,7 +9,11 @@
 - 秘密情報（API キー・パスワード・トークン）をコミットしない。管理者パスワードはブラウザー内で PBKDF2 ハッシュ化して保存する設計のまま維持する。
 
 ## 壊してはいけないもの
-- localStorage の保存キー名とデータ形式（例: `pococha-iphone-preferences-v16`）。変える場合は旧キーからの移行処理を入れる。
+- localStorage の保存キー名とデータ形式。変える場合は旧キーからの移行処理を入れる。
+  - `pococha-rights-v13:` + パス名（管理者設定。**公開パスが変わると管理者設定は引き継がれない**）
+  - `pococha-login-guard-v1` / `pococha-coin-calculator-v1` / `pococha-v15-scenarios` / `pococha-v15-display`
+  - `pococha-iphone-preferences-v16` / `pococha-iphone-compact` / `pococha-terms-agreed-v1`
+- 公式ホスト判定（`PWA_HOSTS` と `<meta name="pococha-edition" content="pwa">`）。消すと公開版に「非公式コピー」警告が出る。
 - 著作権表示・出典表示（`© 2026 Yoshi1012`、コピー時の出典付与、画像の透かし）。
 - 公開 URL（`https://yoshi2026s.github.io/pococha-coin-calculator/`）とファイル名 `index.html`。
 - `window.claude` が無い環境（GitHub Pages）でも動くフォールバック。
@@ -25,6 +29,9 @@
 2. スマホ幅（375×812）と小画面（320×568）で、計算・タブ切替・保存・再読み込み後の復元を確認。
 3. 計算結果が変更前と一致すること（計算ロジックを触った場合は代表的な入力で前後比較）。
 4. Chromium のみで確認した場合は「Safari 固有の差は未確認」と PR に書く。
+
+## バージョンを上げるとき
+画面フッターの表記（`v1.9.0 Pro`）、バックアップの `appVersion`、計算エンジンのバージョン、更新内容の説明を揃えて更新する。
 
 ## ブランチと PR
 - `main` に直接 push しない。作業ブランチ → PR → squash マージ。

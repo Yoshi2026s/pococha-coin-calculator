@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name="pococha-edition" content="pwa"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Pococha 同額コイン計算機</title>
 <style>.hero{--ylt:#ffffff;--yln:#a5b4fc}.day-theme .hero{--ylt:#1b1f2e;--yln:#4338ca}.ylogo-wm{line-height:0!important;text-shadow:none!important}.ylogo-wm .ylogo-svg{height:46px;width:auto;max-width:100%;display:block}@media(max-width:700px){.ylogo-wm .ylogo-svg{height:36px}}@media print{.hero{--ylt:#142c42;--yln:#142c42}.ylogo-wm .ylogo-svg{height:30px}}</style>
 <meta name="copyright" content="© 2026 Yoshi1012 All Rights Reserved. 無断転載・転用・再配布禁止">
@@ -1314,7 +1314,7 @@ window.pocochaSaveFile=async function(blob,filename){
    /* それ以外は画面表示での保存に切り替える */}
  }
  // Windows版（PCでHTMLを直接開いたとき）は、通常のダウンロードで保存する
- if(location.protocol==='file:'&&!/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)){try{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=safe;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);$('exportHelp').hidden=true;message('「'+safe+'」をダウンロードしました。');window.pocochaNotice&&window.pocochaNotice('「'+safe+'」をダウンロードしました。');return;}catch(e){/* 失敗時は画面表示で保存 */}}
+ if((location.protocol==='file:'||location.hostname==='yoshi2026s.github.io')&&!/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent))){try{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=safe;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);$('exportHelp').hidden=true;message('「'+safe+'」をダウンロードしました。');window.pocochaNotice&&window.pocochaNotice('「'+safe+'」をダウンロードしました。');return;}catch(e){/* 失敗時は画面表示で保存 */}}
  return await pocochaShowInline(data,safe);
  }finally{pocochaSaving=false;window.pocochaStoryNext=false;}
 };
