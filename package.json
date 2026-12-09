@@ -1,0 +1,13 @@
+{
+  "name": "pococha-coin-calculator",
+  "private": true,
+  "type": "module",
+  "description": "Pococha 同額コイン計算機。アプリ本体は index.html だけで依存なし。ここは開発用（確認サーバー・テスト）。",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "serve": "node dev-server.mjs",
+    "test": "node --test"
+  }
+}

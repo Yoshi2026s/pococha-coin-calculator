@@ -1,0 +1,8 @@
+# GitHub Actions の更新をまとめて PR で知らせる（アプリ本体に依存パッケージは無い）
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    groups:
+      actions: { patterns: ["*"] }
