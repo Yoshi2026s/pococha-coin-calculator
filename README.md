@@ -21,13 +21,22 @@ Pococha のエール（K）条件を、同じコイン額のまま別の人数�
 | `.nojekyll` | GitHub Pages で Jekyll 処理を無効にする |
 | `AGENTS.md` | Codex など AI エージェント向けの開発ルール |
 | `CLAUDE.md` | Claude Code 向け（AGENTS.md を参照） |
+| `package.json` / `.nvmrc` | 開発用コマンド（Node.js 24、依存パッケージなし） |
+| `dev-server.mjs` | 確認用の静的サーバー |
+| `tests/` | `node --test` で動く静的チェック |
+| `.github/` | CI（`test`）・PR テンプレート・Dependabot |
 
-ビルド手順はありません。`index.html` を直接編集し、ブラウザーで開いて確認します。
+ビルド手順はありません。`index.html` を直接編集し、次のコマンドで確認します。
+
+```sh
+npm run serve   # http://localhost:8080/ で確認（HOST=0.0.0.0 で同じ LAN の iPhone から開ける）
+npm test        # 保存キー・公式判定・構文などの静的チェック
+```
 
 ## 開発の流れ
 
 1. `main` から作業ブランチを切る
-2. `index.html` を編集し、スマホ幅（375×812 など）で表示・操作・保存・再読み込み後の復元を確認
+2. `index.html` を編集し、`npm test` を通したうえでスマホ幅（375×812 など）で表示・操作・保存・再読み込み後の復元を確認
 3. Pull Request を作成し、squash マージ
 4. `main` へのマージで GitHub Pages が自動更新されます
 
