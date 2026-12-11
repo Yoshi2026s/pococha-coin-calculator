@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "同額コイン計算機",
+      "program": "dev-server.mjs",
+      "port": 8080,
+      "autoPort": true
+    }
+  ]
+}
